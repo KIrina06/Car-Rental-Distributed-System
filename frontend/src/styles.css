@@ -1,0 +1,339 @@
+:root {
+    --green: #3f7542;
+    --green-dark: #2f5f33;
+    --blue: #234f7d;
+    --text: #1f2937;
+    --muted: #26272b;
+    --card: rgba(255, 255, 255, 0.9);
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+        linear-gradient(rgba(245, 247, 250, 0.55), rgba(245, 247, 250, 0.88)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+.header {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 64px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.08);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-right: 24px;
+}
+
+.header a {
+    color: #374151;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.header a:hover {
+    color: var(--green);
+}
+
+.header button {
+    margin-left: auto;
+}
+
+.page {
+    padding: 48px 72px;
+}
+
+.page-title {
+    margin-bottom: 28px;
+}
+
+.page-title h1 {
+    font-size: 46px;
+    margin: 0 0 12px;
+}
+
+.page-title p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.12);
+    backdrop-filter: blur(6px);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 28px;
+}
+
+.car-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.car-image {
+    height: 210px;
+    background: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80");
+    background-size: cover;
+    background-position: center;
+}
+
+.car-content {
+    padding: 24px;
+}
+
+.car-title {
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.meta {
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: #eef2f7;
+    color: #46536a;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 18px 0;
+}
+
+.status {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.status.available {
+    color: #2f5f33;
+}
+
+.status.unavailable {
+    color: #b91c1c;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    background: var(--green);
+    color: white;
+    padding: 12px 28px;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(63, 117, 66, 0.28);
+}
+
+button:hover {
+    background: var(--green-dark);
+}
+
+.secondary-button {
+    background: white;
+    color: #4b5563;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.center-page {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 520px;
+    text-align: center;
+}
+
+.login-card h1 {
+    font-size: 42px;
+    margin-top: 0;
+}
+
+.form-card {
+    max-width: 760px;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.actions {
+    margin-top: 20px;
+}
+
+.error {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.success {
+    color: #047857;
+    font-weight: 600;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #f7f7f5;
+}
+
+.auth-card {
+    width: min(1100px, 100%);
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+}
+
+.auth-card::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / 6;
+    display: block;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80");
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-card > * {
+    grid-column: 2;
+}
+
+.auth-title {
+    grid-row: 2;
+    margin: 0 64px 12px;
+    font-size: 56px;
+    line-height: 1;
+    color: #1f2937;
+    text-align: center;
+}
+
+.auth-title::before {
+    content: "🚗";
+    display: block;
+    font-size: 72px;
+    margin-bottom: 28px;
+}
+
+.auth-subtitle {
+    grid-row: 3;
+    margin: 0 64px 34px;
+    color: #6b7280;
+    font-size: 20px;
+    text-align: center;
+}
+
+.auth-button {
+    grid-row: 4;
+    width: calc(100% - 128px);
+    margin: 0 64px;
+    height: 64px;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    background: var(--green);
+    box-shadow: 0 14px 26px rgba(63, 117, 66, 0.3);
+}
+
+.auth-button:hover {
+    background: var(--green-dark);
+}
+
+@media (max-width: 850px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px auto auto auto;
+    }
+
+    .auth-card::before {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .auth-card > * {
+        grid-column: 1;
+    }
+
+    .auth-title {
+        grid-row: 2;
+        margin: 40px 32px 12px;
+    }
+
+    .auth-subtitle {
+        grid-row: 3;
+        margin: 0 32px 28px;
+    }
+
+    .auth-button {
+        grid-row: 4;
+        width: calc(100% - 64px);
+        margin: 0 32px 40px;
+    }
+}

@@ -1,0 +1,112 @@
+services:
+  gateway:
+    name: gateway-service
+    image: kirina06/gateway-service:latest
+    port: 8080
+    env:
+      CARS_SERVICE_URL: http://cars-service:8070
+      PAYMENT_SERVICE_URL: http://payment-service:8050
+      RENTAL_SERVICE_URL: http://rental-service:8060
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+      STATISTICS_SERVICE_URL: http://statistics-service:8040
+      KAFKA_BOOTSTRAP_SERVERS: broker:9092
+      KAFKA_TOPIC: rental-events
+
+  cars:
+    name: cars-service
+    image: kirina06/cars-service:latest
+    port: 8070
+    env:
+      DB_NAME: cars
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+  rental:
+    name: rental-service
+    image: kirina06/rental-service:latest
+    port: 8060
+    env:
+      DB_NAME: rentals
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+  payment:
+    name: payment-service
+    image: kirina06/payment-service:latest
+    port: 8050
+    env:
+      DB_NAME: payments
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+  auth:
+    name: auth-service
+    image: kirina06/auth-service:latest
+    port: 8090
+    env:
+      DB_NAME: auth
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      OIDC_ISSUER: http://auth-service:8090/
+      OIDC_AUDIENCE: car-rental-api
+
+  statistics:
+    name: statistics-service
+    image: kirina06/statistics-service:latest
+    port: 8040
+    env:
+      DB_NAME: statistics
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      OIDC_ISSUER: http://auth-service:8090/
+      OIDC_AUDIENCE: car-rental-api
+      OIDC_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+      KAFKA_BOOTSTRAP_SERVERS: broker:9092
+      KAFKA_TOPIC: rental-events
+
+  frontend:
+    name: frontend
+    image: kirina06/frontend:v2
+    port: 3000
+    env: {}
+
+ingress:
+  enabled: true
+  host: ""
+  serviceName: gateway-service
+  servicePort: 8080
+
+postgres:
+  enabled: true
+  name: postgres
+  image: postgres:13
+  port: 5432
+  user: program
+  password: test
+  databases:
+    - cars
+    - rentals
+    - payments
+    - auth
+    - statistics

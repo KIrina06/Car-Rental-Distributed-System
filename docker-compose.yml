@@ -1,0 +1,201 @@
+services:
+  postgres:
+    image: library/postgres:13
+    container_name: postgres
+    restart: on-failure
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  auth-service:
+    image: kirina06/auth-service:latest
+    build:
+      context: .
+      dockerfile: auth_service/Dockerfile
+    container_name: auth-service
+    restart: always
+    ports:
+      - "8090:8090"
+    environment:
+      DB_NAME: auth
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: 5432
+      OIDC_ISSUER: http://auth-service:8090/
+    depends_on:
+      - postgres
+
+  statistics-service:
+    image: kirina06/statistics-service:latest
+    build:
+      context: .
+      dockerfile: statistics_service/Dockerfile
+    container_name: statistics-service
+    restart: always
+    ports:
+      - "8040:8040"
+    environment:
+      DB_NAME: statistics
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+      OIDC_ISSUER: http://auth-service:8090/
+      OIDC_AUDIENCE: car-rental-api
+      OIDC_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: rental-events
+    depends_on:
+      - postgres
+      - kafka
+      - auth-service
+
+  payment-service:
+    image: kirina06/payment-service:latest
+    build:
+      context: .
+      dockerfile: payment_service/Dockerfile
+    container_name: payment-service
+    restart: always
+    ports:
+      - "8050:8050"
+    environment:
+      DB_NAME: payments
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+    depends_on:
+      - postgres
+
+  rental-service:
+    image: kirina06/rental-service:latest
+    build:
+      context: .
+      dockerfile: rental_service/Dockerfile
+    container_name: rental-service
+    restart: always
+    ports:
+      - "8060:8060"
+    environment:
+      DB_NAME: rentals
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+    depends_on:
+      - postgres
+
+  cars-service:
+    image: kirina06/cars-service:latest
+    build:
+      context: .
+      dockerfile: cars_service/Dockerfile
+    container_name: cars-service
+    restart: always
+    ports:
+      - "8070:8070"
+    environment:
+      DB_NAME: cars
+      DB_USER: program
+      DB_PASSWORD: test
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+    depends_on:
+      - postgres
+
+  gateway-service:
+    image: kirina06/gateway-service:latest
+    build:
+      context: .
+      dockerfile: gateway_service/Dockerfile
+    container_name: gateway-service
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      CARS_SERVICE_URL: http://cars-service:8070
+      PAYMENT_SERVICE_URL: http://payment-service:8050
+      RENTAL_SERVICE_URL: http://rental-service:8060
+      STATISTICS_SERVICE_URL: http://statistics-service:8040
+
+      AUTH0_ISSUER: http://auth-service:8090/
+      AUTH0_AUDIENCE: car-rental-api
+      AUTH0_JWKS_URI: http://auth-service:8090/.well-known/jwks.json
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: rental-events
+
+    depends_on:
+      - auth-service
+      - kafka
+      - statistics-service
+      - cars-service
+      - payment-service
+      - rental-service
+
+  frontend:
+    image: kirina06/frontend:latest
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway-service
+      - auth-service
+
+volumes:
+  postgres_data:

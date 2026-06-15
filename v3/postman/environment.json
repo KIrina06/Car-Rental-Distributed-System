@@ -1,0 +1,39 @@
+{
+  "id": "acc90f86-88ad-444e-924e-6f48f6ee7711",
+  "name": "[rsoi][lab5] Flight Service",
+  "values": [
+    {
+      "key": "serviceUrl",
+      "value": "http://111.88.157.16",
+      "enabled": true
+    },
+    {
+      "key": "identityProviderUrl",
+      "value": "https://dev-5o8igifch4ha6z4p.us.auth0.com",
+      "enabled": true
+    },
+    {
+      "key": "username",
+      "value": "user@mail.ru",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "qwerty123456!@#$%^",
+      "enabled": true
+    },
+    {
+      "key": "clientId",
+      "value": "jX3cnw3VGYRSq8ZSG685xUMgyktg8Xlx",
+      "enabled": true
+    },
+    {
+      "key": "clientSecret",
+      "value": "PVBN-IUTx4eFEuExMrG7Cp7WZOtImR7A83q0k3tDLh0nLvy4XIC88wBUlWHvaOab",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2021-10-15T18:17:23.977Z",
+  "_postman_exported_using": "Postman/9.0.5"
+}
